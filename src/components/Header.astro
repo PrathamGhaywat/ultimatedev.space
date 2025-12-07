@@ -1,0 +1,73 @@
+---
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+	<nav>
+		<a href="/" class="logo">
+			<img src="/logo.png" alt="Home" />
+		</a>
+		<div class="nav-links">
+			<HeaderLink href="/">home</HeaderLink>
+			<HeaderLink href="/blog">blog</HeaderLink>
+			<HeaderLink href="/about">about</HeaderLink>
+		</div>
+	</nav>
+</header>
+
+<style>
+	header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 100;
+		padding: 1.5rem 2rem;
+		background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: 680px;
+		margin: 0 auto;
+	}
+
+	.logo {
+		display: flex;
+		align-items: center;
+	}
+
+	.logo img {
+		height: 28px;
+		width: 30px;
+		object-fit: contain;
+	}
+
+	.nav-links {
+		display: flex;
+		gap: 2rem;
+	}
+
+	.nav-links :global(a) {
+		color: var(--text-muted);
+		text-decoration: none;
+		font-size: 0.9rem;
+		transition: color 0.2s ease;
+	}
+
+	.nav-links :global(a:hover),
+	.nav-links :global(a.active) {
+		color: var(--text);
+	}
+
+	@media (max-width: 720px) {
+		header {
+			padding: 1rem;
+		}
+		.nav-links {
+			gap: 1.5rem;
+		}
+	}
+</style>

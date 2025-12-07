@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				padding-top: 8rem;
+			}
+
+			.hero-image {
+				max-width: 680px;
+				margin: 0 auto 2rem auto;
+			}
+
+			.hero-image img {
+				display: block;
+				width: 100%;
+				border-radius: 8px;
+			}
+
+			.prose {
+				max-width: 680px;
+				margin: auto;
+			}
+
+			.header {
+				margin-bottom: 3rem;
+			}
+
+			.header h1 {
+				font-size: 2rem;
+				margin-bottom: 0.75rem;
+			}
+
+			.date {
+				color: var(--text-muted);
+				font-size: 0.9rem;
+			}
+
+			.last-updated-on {
+				margin-top: 0.25rem;
+			}
+
+			@media (max-width: 720px) {
+				main {
+					padding-top: 6rem;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<article>
+				<div class="hero-image">
+					{heroImage && <Image width={960} height={480} src={heroImage} alt="" />}
+				</div>
+				<div class="prose">
+					<div class="header">
+						<h1>{title}</h1>
+						<div class="date">
+							<FormattedDate date={pubDate} />
+							{
+								updatedDate && (
+									<div class="last-updated-on">
+										Updated <FormattedDate date={updatedDate} />
+									</div>
+								)
+							}
+						</div>
+					</div>
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Blog - ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				padding-top: 8rem;
+			}
+
+			h1 {
+				font-size: 2rem;
+				margin-bottom: 3rem;
+			}
+
+			.posts-grid {
+				display: grid;
+				gap: 1.5rem;
+			}
+
+			.post-card {
+				display: block;
+				text-decoration: none;
+				background: var(--bg-secondary);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				overflow: hidden;
+				transition: border-color 0.2s ease, transform 0.2s ease;
+			}
+
+			.post-card:hover {
+				border-color: var(--text-muted);
+				transform: translateY(-2px);
+			}
+
+			.post-card img {
+				width: 100%;
+				aspect-ratio: 2 / 1;
+				object-fit: cover;
+			}
+
+			.post-content {
+				padding: 1.25rem 1.5rem 1.5rem;
+			}
+
+			.post-card h2 {
+				font-size: 1.15rem;
+				font-weight: 500;
+				color: var(--text);
+				margin: 0 0 0.75rem 0;
+				line-height: 1.4;
+			}
+
+			.post-card .date {
+				color: var(--text-muted);
+				font-size: 0.85rem;
+			}
+
+			@media (min-width: 640px) {
+				.posts-grid {
+					grid-template-columns: repeat(2, 1fr);
+					gap: 2rem;
+				}
+			}
+
+			@media (max-width: 720px) {
+				main {
+					padding-top: 6rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>blog</h1>
+			<div class="posts-grid">
+				{
+					posts.map((post) => (
+						<a href={`/blog/${post.id}/`} class="post-card">
+							{post.data.heroImage && (
+								<Image 
+									width={720} 
+									height={360} 
+									src={post.data.heroImage} 
+									alt={post.data.title} 
+								/>
+							)}
+							<div class="post-content">
+								<h2>{post.data.title}</h2>
+								<span class="date"><FormattedDate date={post.data.pubDate} /></span>
+							</div>
+						</a>
+					))
+				}
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
