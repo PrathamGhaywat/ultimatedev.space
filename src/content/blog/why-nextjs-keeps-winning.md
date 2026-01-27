@@ -1,104 +1,31 @@
 ---
 title: 'Why NextJS keeps winning'
-description: 'Exploring the advantages and cool features behind NextJS.'
-pubDate: 'Dec 07 2025'
+description: 'Am I right or wrong?'
+pubDate: 'Jan 27 2026'
 heroImage: '../../assets/why-nextjs-is-winning.jpg'
 ---
 
-## I miss the time…
+# NextJS keeps winning?
 
-I miss the time when JS fatigue was still a thing — when frontend development ecosystems felt heavy and promise‑laden but chaotic. When no omnipresent AI “overlord” told me that every dev might become obsolete soon. Yet despite all the hype, uncertainty, and rapid shifts, one thing remains true: NextJS keeps becoming the de facto standard. Every new SaaS product I see seems to use it — and so do many of the latest startups. And when I ask: *why though?* — there are many good answers.  
+Look, I know this might sound redundant in 2026. We've been hearing "NextJS is winning" for what feels like forever now. But here we are, and it's still true. While the whole ecosystem basically watched NextJS kill pure React, the framework somehow still exists despite huge backlash of the Vercel Monopoly.
 
-## Where it all began
+## The Vercel Monopoly is real
+TBH, Vercel started it so they basically have the say over it, but it just feels off when they advertise everything as a happy, new, opensrc feature that only works with them. Also it seems like  they're getting more and more control of how react is being shaped. One thing to mention though is that this was Vercel's "Vision" and it def sounded good for the most of us and the rest just adopted it, so we can't really complain, so our best bet is to innovate or restart the stack (tanstack pun intended)? 
 
-Next.js was created by Vercel (originally “ZEIT”) and first released in 2016. From the very start, it was meant to make React applications easier to build, but with production‑readiness: server‑side rendering (SSR), static site generation (SSG), zero‑config setup, and simple deployment.
+## Tanstack is trying, but...
+TanStack seems like they're actually trying to replace Next and the Vercel Ecosystem in general (eg: creating their own ai-sdk) and obviously [Theo](https://t3.gg) is an example who replaced Next with Tanstack Start, but for most webdev's NextJS is just fundamentally become a comfort zone where everything is way easier then relearning a framework that is actually kind of just the same? Build time's can prob make the transition reasons more obv, right? 
 
-Next.js quickly gained traction because it took away the boilerplate: no need to manually wire up SSR or routing or build config from scratch — you could get started fast, but still ship robust apps.
+## The build time problem nobody solved
+Here's the thing though: NextJS build times are genuinely terrible. Like, embarrassingly slow. It's been a problem for years. Still is.
 
-## Why Next.js kept growing — core strengths
+But you know what? People live with it. They optimize where they can, they wait. Because the alternative—switching to something else and losing all that ecosystem goodness seems worse than just accepting it as part of the deal.
 
-Over time, Next.js outgrew its “quick SSR wrapper” label. Here’s why many teams embraced it:
+That's a dangerous position to be in if you're competing with NextJS. Your framework could be 10x faster and have better DX, but if it doesn't have the gravity that NextJS does, nobody's moving.
 
-- **Hybrid rendering: SSR, SSG, and more.** Next.js supports server‑side rendering (SSR), static site generation (SSG), and incremental/static regeneration — letting you pick the right strategy per page.
-- **Automatic code‑splitting & built‑in optimizations.** It automatically splits code so that users only download what's needed — improving load times.
-- **Routing & file‑based structure out of the box.** No need to configure complex routers — pages and APIs map to folders/files.
-- **Good developer experience and fast iteration.** Hot reload, well‑documented conventions, and ease of setup (zero‑config, quick `create-next-app`) helped lower the barrier for beginners and small teams.
-- **Performance + SEO friendly defaults.** SSR + SSG combined with optimizations (image optimizations, code splitting, caching, etc.) made Next.js-powered sites often fast, performant, and SEO‑ready.
+## So what's the verdict?
 
-Thanks to that mix — flexibility, performance, simplicity — Next.js became appealing both for small startup-style projects and large-scale enterprise apps.
+Is NextJS the best framework? Probably not objectively. Is it the smartest choice for most projects? Yeah, pretty much. It's the path of least resistance. It's what your team knows (assuming you have a job). It's what every developer blog post recommends. It's what your clients expect.
 
-## Next.js 16 — The latest leap forward
+Not everything is about technical superiority. Sometimes it's about ecosystem weight, community momentum, and the fact that switching costs are real. 
 
-The just-released Next.js 16 raises the bar even further, with updates that address modern expectations around performance, caching, developer experience, and architecture.
-
-### What’s new
-
-- **Turbopack as default bundler** — replaces Webpack in new projects, bringing **up to 10× faster fast-refresh** and **2–5× faster production builds** out of the box.
-- **New “Cache Components” model + explicit caching APIs** — with a `"use cache"` directive, plus helpers like `revalidateTag()` / `updateTag()`. This gives developers fine‑grained control over caching — especially useful for dynamic apps.
-- **Better routing & navigation performance** — layout‑deduplication, smarter prefetching, and improved navigation behavior: when you prefetch many links with the same layout, the layout downloads only once.
-- **New DevTools & improved logging/debugging** — the integrated tooling gives clearer insight into your build, rendering, routing, and caching behavior.
-- **Simplified modern deployment/resilience options** — Next.js 16 introduces a “Build Adapters API,” making it easier to deploy to edge environments or non‑Vercel infrastructures.
-
-### What this means for real-world apps
-
-With 16, Next.js becomes even better suited for big, complex, dynamic web applications — not just static sites or simple marketing pages. You get fast dev loops, high performance, predictable caching and rendering behavior, and flexibility in deployment strategy.  
-
-For SaaS dashboards, e‑commerce platforms, high‑traffic content sites, or global apps — Next.js 16 hits a sweet spot.
-
-##### Trade-offs
-
-Of course, nothing’s perfect. Compared to a plain SPA or a highly optimized bespoke stack, Next.js does add abstractions. There are trade-offs in complexity, build setup, and for some use-cases — especially very real-time or extremely dynamic apps — it may not always be the optimal choice.  
-
-Some in the community argue that for extremely custom backend or microservice-heavy systems, coupling frontend and backend logic in a “framework + full-stack” can blur concerns.  
-
-The most biggest concern is that there is a huge vendor lock-in risk: Next.js is developed by Vercel, and while it’s open-source, many features are tightly integrated with Vercel’s platform. This can make switching hosting providers or architectures more challenging down the line and many times you will have to develop your own custom solutions.
-
-But for many mainstream use-cases — SaaS, content platforms, e-commerce, documentation sites — Next.js still strikes the best balance between developer happiness and production-ready performance.
-
-### Why Next.js keeps winning (and probably will keep winning)
-
-- Combines the best of React (component model, ecosystem) **with** production-ready features (SSR, SSG, routing, code-splitting).  
-- Scales with your needs: from a quick prototype to a full SaaS or enterprise app — you don’t need to rewrite when you grow.  
-- Strong community and backing (by Vercel): continuous improvements, new features, and a stable ecosystem.  
-- Version 16: performance, caching, routing, deployment surfaced even more clearly. Developers get immediate wins.  
-- Reduces “time to market” while delivering SEO + performance + flexibility — critical for SaaS and web apps.  
-
-### What’s next for Next.js in 2026 and beyond
-
-##### More fine-tuned performance, caching & rendering
-
-- Turbopack will continue to improve build and refresh speeds.
-- “Cache Components” and `"use cache"` directives will likely evolve with smarter cache invalidation strategies for dynamic content.
-
-##### Tooling, developer experience & deployment flexibility
-
-- Expect improved DevTools, better debugging/logging, and potential AI-assisted insights for performance issues.
-- Build Adapters API will likely expand, enabling easier deployment across diverse infrastructures (edge, serverless, custom).
-
-##### Closer alignment with modern React + web platform evolutions
-
-- Next.js will integrate new React features (streaming SSR, Server Components improvements, concurrency) for faster, more efficient apps.
-- Hybrid rendering models may become more robust, mixing static, server-rendered, client-hydrated, and partially hydrating components.
-
-##### Better customization & real-world complexity support
-
-- More flexible plugin system, advanced middleware, improved SSR/CSR hybrid tools, better TypeScript support.
-- Focus on scalability and maintainability for large codebases, monorepos, and complex SaaS applications.
-
-##### Community, ecosystem & adoption
-
-- Growing ecosystem of starter kits, templates, and integrations.
-- Enhanced support for common patterns (auth, state management, CI/CD) to reduce boilerplate.
-- Ongoing discussion on edge-cases like real-time apps, plugin support, and monorepos will shape development priorities.
-
-##### Challenges to watch
-
-- Balancing abstraction vs control as features expand.
-- Maintaining stability and compatibility with custom plugins or complex deployments.
-- Optimizing predictability for caching, rendering, and partial hydration in complex apps.
-
-### Conclusion
-
-Even as the web ecosystem becomes more crowded — with new frameworks, new tools, and even AI-generated code — Next.js manages to stay ahead. It doesn’t promise magic, but it offers *practical, powerful, and predictable tools* that match the needs of modern web development: from fast iteration to global scale.  
-
-That’s why, despite all the noise, Next.js keeps winning.
+So yeah, NextJS keeps winning. Not because it's perfect. But because it's become too big to fail (just like chrome, windows and iOS/MacOS).
